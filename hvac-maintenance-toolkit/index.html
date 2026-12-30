@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HVAC Maintenance Toolkit: practical checklists, calculators and troubleshooting references.">
+<title>HVAC Maintenance Toolkit</title>
+<style>
+:root{--bg:#f3f6fb;--ink:#14243a;--muted:#62738a;--brand:#1267d6;--brand2:#0b3c78;--line:#dce5f0;--card:#fff;--green:#13865b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#092b55,#1267d6);color:white;padding:25px max(20px,calc((100% - 1120px)/2)) 30px}
+.top{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:24px}
+h1{font-size:clamp(24px,4vw,36px);margin:0}header p{margin:8px 0 0;color:#dceaff;max-width:650px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}nav button{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:10px;padding:9px 13px;cursor:pointer}nav button.active{background:white;color:#0b3c78}
+main{max-width:1120px;margin:24px auto;padding:0 18px}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.panel,.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #18365a08}
+.panel h2{margin:0 0 8px}.muted{color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}.tile strong{display:block;font-size:22px}.tile span{color:var(--muted);font-size:13px}
+.section{display:none;margin-top:18px}.section.show{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+.btn{background:var(--brand);color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:650;cursor:pointer;margin-top:12px}.btn.secondary{background:#eaf2ff;color:#124d98}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #edf1f6}.check input{width:auto;margin-top:4px}.check span{flex:1}
+.result{margin-top:12px;padding:12px;border-radius:10px;background:#eef6ff;color:#123e72;font-weight:650}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}
+footer{max-width:1120px;margin:25px auto;padding:0 18px 30px;color:var(--muted);font-size:13px}
+@media(max-width:720px){.hero,.grid2{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}main{margin-top:16px}}
+</style></head>
+<body>
+<header><div class="top"><div class="logo">❄</div><div><h1>HVAC Maintenance Toolkit</h1><div style="color:#dceaff">Practical tools for HVAC technicians, engineers and facility teams</div></div></div>
+<p>Plan preventive maintenance, complete equipment checklists and use quick engineering calculators — in one simple workspace.</p>
+<nav id="nav"><button class="active" data-tab="overview">Overview</button><button data-tab="ppm">PPM Checklists</button><button data-tab="calculators">Calculators</button><button data-tab="troubleshooting">Troubleshooting</button></nav></header>
+<main>
+<div id="overview" class="section show">
+<div class="hero"><div class="panel"><h2>Maintenance starts with a clear checklist.</h2><p class="muted">Use structured inspection points for AHUs, FCUs and chillers. Tick off completed tasks and print a record for your maintenance file.</p><button class="btn" onclick="showTab('ppm')">Open PPM checklists →</button></div><div class="panel"><h2>Quick reference</h2><p class="muted">This starter toolkit works locally in your browser. No login, external database or connection to MaintPro 360 is used.</p><strong style="color:var(--green)">Independent project</strong></div></div>
+<div class="tiles"><div class="tile"><strong>03</strong><span>Equipment checklists</span></div><div class="tile"><strong>04</strong><span>Quick calculators</span></div><div class="tile"><strong>100%</strong><span>Responsive layout</span></div></div></div>
+<div id="ppm" class="section"><div class="panel"><h2>Preventive Maintenance Checklist</h2><p class="muted">Select equipment and mark completed tasks. Use Print to save a PDF copy from your browser.</p><label for="equip">Equipment type</label><select id="equip" onchange="renderChecks()"><option>AHU</option><option>FCU</option><option>Chiller</option></select><div id="checks"></div><div id="progress" class="result">0 of 0 tasks completed</div><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn secondary" onclick="clearChecks()">Reset checklist</button></div></div>
+<div id="calculators" class="section"><div class="grid2">
+<div class="panel"><h2>TR to kW</h2><label>Cooling capacity (TR)</label><input id="tr" type="number" min="0" step="0.1" placeholder="e.g. 10"><button class="btn" onclick="calcTR()">Calculate</button><div id="trout" class="result">1 TR = 3.517 kW</div></div>
+<div class="panel"><h2>BTU/h to kW</h2><label>Capacity (BTU/h)</label><input id="btu" type="number" min="0" step="1" placeholder="e.g. 24000"><button class="btn" onclick="calcBTU()">Calculate</button><div id="btuout" class="result">1 kW = 3412.14 BTU/h</div></div>
+<div class="panel"><h2>Airflow: CFM to m³/h</h2><label>Airflow (CFM)</label><input id="cfm" type="number" min="0" step="1" placeholder="e.g. 1000"><button class="btn" onclick="calcCFM()">Calculate</button><div id="cfmout" class="result">1 CFM ≈ 1.699 m³/h</div></div>
+<div class="panel"><h2>Temperature conversion</h2><label>Temperature (°C)</label><input id="cel" type="number" step="0.1" placeholder="e.g. 24"><button class="btn" onclick="calcTemp()">Convert</button><div id="tempout" class="result">°F = (°C × 9/5) + 32</div></div>
+</div></div>
+<div id="troubleshooting" class="section"><div class="panel"><h2>Common HVAC troubleshooting guide</h2><table><tr><th>Symptom</th><th>Possible checks</th></tr><tr><td>FCU not cooling</td><td>Thermostat setting, chilled-water valve, strainer, airflow, filter and coil condition.</td></tr><tr><td>AHU low airflow</td><td>Filter pressure drop, belt tension, fan rotation, damper position and duct obstruction.</td></tr><tr><td>Chiller high-pressure alarm</td><td>Condenser cleanliness, condenser airflow/water flow, fan or pump operation and sensor readings.</td></tr><tr><td>Water leakage at FCU</td><td>Drain pan, drain line blockage, trap, insulation and drain slope.</td></tr></table><p class="muted">Always follow the equipment manufacturer's service manual and site safety procedures. Electrical and refrigerant work must be performed by qualified personnel.</p></div></div>
+</main><footer>HVAC Maintenance Toolkit · Independent starter project · Verify all readings and procedures against manufacturer documentation and site standards.</footer>
+<script>
+const tasks={
+AHU:["Inspect and clean/replace air filters","Inspect cooling coil and clean if required","Check fan and motor operation","Inspect belt condition and tension","Check bearings and abnormal vibration/noise","Inspect dampers and actuator operation","Check condensate drain and trap","Record supply/return air temperatures"],
+FCU:["Inspect and clean air filter","Clean cooling coil as required","Check blower wheel and motor","Inspect chilled-water valve and actuator","Clean drain pan and flush drain line","Check thermostat and control wiring","Inspect insulation for condensation","Record entering/leaving air temperatures"],
+Chiller:["Review alarms and operating parameters","Check chilled-water flow and pump operation","Inspect strainers and pressure drop","Check condenser condition and heat rejection","Inspect refrigerant circuit for abnormal signs","Check oil level/condition as applicable","Inspect electrical connections visually","Record temperatures, pressures and running current"]
+};
+function renderChecks(){let e=document.getElementById('equip').value;document.getElementById('checks').innerHTML=tasks[e].map((t,i)=>`<label class="check"><input type="checkbox" onchange="updateProgress()"><span>${t}</span></label>`).join('');updateProgress()}
+function updateProgress(){let a=[...document.querySelectorAll('#checks input')],n=a.filter(x=>x.checked).length;document.getElementById('progress').textContent=`${n} of ${a.length} tasks completed`}
+function clearChecks(){document.querySelectorAll('#checks input').forEach(x=>x.checked=false);updateProgress()}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function calcTR(){let v=+document.getElementById('tr').value;document.getElementById('trout').textContent=v>0?`${v} TR = ${(v*3.517).toFixed(2)} kW`:'Enter a value greater than zero.'}
+function calcBTU(){let v=+document.getElementById('btu').value;document.getElementById('btuout').textContent=v>0?`${v} BTU/h = ${(v/3412.142).toFixed(2)} kW`:'Enter a value greater than zero.'}
+function calcCFM(){let v=+document.getElementById('cfm').value;document.getElementById('cfmout').textContent=v>0?`${v} CFM = ${(v*1.69901).toFixed(1)} m³/h`:'Enter a value greater than zero.'}
+function calcTemp(){let v=Number(document.getElementById('cel').value);document.getElementById('tempout').textContent=Number.isFinite(v)?`${v} °C = ${(v*9/5+32).toFixed(1)} °F`:'Enter a temperature.'}
+renderChecks();
+</script></body></html>
